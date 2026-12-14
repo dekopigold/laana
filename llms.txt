@@ -4,12 +4,12 @@
 
 ## Guides
 
-- [Choisir un lecteur de codes-barres pour sa boutique](https://dekopigold.github.io/laana/guides/lecteur-code-barres.html): 1D ou 2D, filaire ou sans fil, socle : les points à vérifier avant d'acheter un lecteur de codes-barres pour une boutique ou une quincaillerie au Togo.
-- [Choisir une imprimante de tickets de caisse](https://dekopigold.github.io/laana/guides/imprimante-ticket.html): Largeur 58 ou 80 mm, USB, Bluetooth ou réseau, coupe automatique, tiroir-caisse : le guide pour choisir une imprimante thermique de tickets.
-- [Choisir un onduleur pour l'ordinateur de sa boutique](https://dekopigold.github.io/laana/guides/onduleur-boutique.html): VA ou watts, onduleur off-line, line-interactive ou on-line, autonomie réelle, batterie : comment choisir un onduleur contre les coupures de courant.
-- [Dimensionner un kit solaire pour sa boutique](https://dekopigold.github.io/laana/guides/kit-solaire-boutique.html): Calculer sa consommation, choisir la batterie (Wh, lithium LiFePO4), l'onduleur pur sinus et la puissance du panneau solaire pour une boutique au Togo.
+- [Choisir un lecteur de codes-barres pour sa boutique](https://affiliation.pierredegboevi.com/guides/lecteur-code-barres.html): 1D ou 2D, filaire ou sans fil, socle : les points à vérifier avant d'acheter un lecteur de codes-barres pour une boutique ou une quincaillerie au Togo.
+- [Choisir une imprimante de tickets de caisse](https://affiliation.pierredegboevi.com/guides/imprimante-ticket.html): Largeur 58 ou 80 mm, USB, Bluetooth ou réseau, coupe automatique, tiroir-caisse : le guide pour choisir une imprimante thermique de tickets.
+- [Choisir un onduleur pour l'ordinateur de sa boutique](https://affiliation.pierredegboevi.com/guides/onduleur-boutique.html): VA ou watts, onduleur off-line, line-interactive ou on-line, autonomie réelle, batterie : comment choisir un onduleur contre les coupures de courant.
+- [Dimensionner un kit solaire pour sa boutique](https://affiliation.pierredegboevi.com/guides/kit-solaire-boutique.html): Calculer sa consommation, choisir la batterie (Wh, lithium LiFePO4), l'onduleur pur sinus et la puissance du panneau solaire pour une boutique au Togo.
 
 ## À propos
 
-- [Comment je choisis](https://dekopigold.github.io/laana/methode.html)
-- [À propos](https://dekopigold.github.io/laana/a-propos.html)
+- [Comment je choisis](https://affiliation.pierredegboevi.com/methode.html)
+- [À propos](https://affiliation.pierredegboevi.com/a-propos.html)

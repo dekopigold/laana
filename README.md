@@ -2,7 +2,7 @@
 
 Site d'affiliation SEO en français : guides pour choisir un lecteur de codes-barres, une imprimante de tickets, un onduleur et un kit solaire pour une boutique au Togo. Les boutons renvoient vers AliExpress et Amazon avec des liens affiliés.
 
-En ligne : https://dekopigold.github.io/laana/
+En ligne : https://affiliation.pierredegboevi.com/
 
 Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS, JS sans compilation, 10 animations du module `animations-pme`). Logo et charte : skill `premium-brand-identity-studio` (dossier `BRAND_IDENTITY` de ce dépôt : logo SVG et PNG, palette, notes).
 
@@ -20,7 +20,7 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 - [ ] S'inscrire à AliExpress Portals et aux Partenaires Amazon, puis coller les identifiants dans `js/data.js`
 - [x] NIF dans les mentions légales (1001836730, particulier ; pas de RCCM)
 - [ ] Une vraie photo de Pierre pour la page À propos (emplacement prévu en commentaire)
-- [ ] Domaine propre (par exemple laana.pierredegboevi.com) si souhaité
+- [x] Domaine propre : affiliation.pierredegboevi.com (CNAME Cloudflare en DNS only vers dekopigold.github.io)
 
 ## Technique
 
@@ -31,6 +31,6 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 
 ## Google
 
-1. Search Console : ajouter la propriété `https://dekopigold.github.io/laana/` (balise HTML dans le `<head>` de `index.html`).
+1. Search Console : ajouter la propriété `https://affiliation.pierredegboevi.com/` (balise HTML dans le `<head>` de `index.html`).
 2. Envoyer `sitemap.xml`.
 3. Demander l'indexation de l'accueil et des 4 guides.

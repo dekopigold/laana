@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dekopigold.github.io/laana/sitemap.xml
+Sitemap: https://affiliation.pierredegboevi.com/sitemap.xml
