@@ -167,6 +167,7 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 .produit .btn { margin-top: auto; align-self: flex-start; }
 
 /* Offre partenaire (accueil) */
+.grille-offres { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .offre { max-width: 720px; }
 .offre .btn { align-self: flex-start; }
 .offre .offre-mention { margin: 12px 0 0; font-size: .85rem; }

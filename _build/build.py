@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from contenu import GUIDES, PRODUITS
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='8'
+V='9'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
@@ -203,11 +203,19 @@ s+=f'''  </div>
 </section>
 <section class="wrap section" id="vendre-en-ligne" aria-labelledby="vel-t" style="padding-top:0">
   <h2 id="vel-t">Vendre aussi en ligne</h2>
+  <div class="grille-offres">
   <div class="carte offre">
     <h3>systeme.io : créer sa page de vente</h3>
     <p>Vous réexpliquez votre produit à chaque client sur WhatsApp ? Mettez les explications sur une page de vente et envoyez le lien. systeme.io permet aussi d'envoyer des e-mails à vos clients. Le compte est gratuit pour commencer.</p>
     <a class="btn btn-plein" href="https://systeme.io?sa=sa00757432892d4491045f1f44701bdcdf046eb6c0" target="_blank" rel="sponsored nofollow noopener">Créer mon compte gratuit</a>
     <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formule payante, sans frais pour vous.</p>
+  </div>
+  <div class="carte offre">
+    <h3>UptimeRobot : savoir quand votre site tombe</h3>
+    <p>Votre boutique en ligne ou votre page de vente ne répond plus et personne ne vous prévient ? UptimeRobot visite votre site à intervalle régulier et vous envoie une alerte (e-mail ou application) dès qu'il est hors ligne. Une formule gratuite existe pour commencer.</p>
+    <a class="btn btn-plein" href="https://uptimerobot.com/?red=dekopi" target="_blank" rel="sponsored nofollow noopener">Surveiller mon site</a>
+    <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formule payante, sans frais pour vous.</p>
+  </div>
   </div>
 </section>
 <section class="bande">
@@ -261,7 +269,7 @@ s+='''<section class="wrap page-simple">
 <h1>Mentions légales</h1>
 <div class="bloc" id="mentions"><h2>Éditeur</h2><p>Laana est édité par Pierre Kossi DEGBOEVI (DEKOPI GOLD), Lomé, Togo. Contact : WhatsApp +228 91 51 20 41.</p><p>NIF : 1001836730 (particulier).</p><h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p></div>
 <div class="bloc" id="confidentialite"><h2>Confidentialité</h2><p>Laana ne demande aucun compte, n'a pas de formulaire et ne dépose pas de cookie publicitaire. Aucune mesure d'audience n'est installée pour l'instant.</p><p>Quand vous cliquez sur un lien vers une boutique, celle-ci peut déposer ses propres cookies, en particulier pour reconnaître le lien affilié. Ses règles de confidentialité s'appliquent alors.</p><p>Si vous écrivez sur WhatsApp, votre numéro et votre message ne servent qu'à vous répondre.</p></div>
-<div class="bloc" id="affiliation"><h2>Liens affiliés</h2><p>Les boutons « Voir les offres » et « Comparer » sont des liens affiliés, comme le bouton « Créer mon compte gratuit » (systeme.io). Si vous achetez après avoir cliqué, la boutique peut verser une commission à Laana. Le prix ne change pas pour vous. Ces liens portent l'attribut « sponsored ».</p><p>Programmes utilisés : systeme.io ; <span class="a-confirmer">à confirmer</span> (AliExpress Portals, Partenaires Amazon).</p></div>
+<div class="bloc" id="affiliation"><h2>Liens affiliés</h2><p>Les boutons « Voir les offres » et « Comparer » sont des liens affiliés, comme les boutons « Créer mon compte gratuit » (systeme.io) et « Surveiller mon site » (UptimeRobot). Si vous achetez après avoir cliqué, la boutique peut verser une commission à Laana. Le prix ne change pas pour vous. Ces liens portent l'attribut « sponsored ».</p><p>Programmes utilisés : systeme.io, UptimeRobot ; <span class="a-confirmer">à confirmer</span> (AliExpress Portals, Partenaires Amazon).</p></div>
 </section>
 '''+foot(0)
 write('mentions-legales.html',s)
