@@ -18,7 +18,7 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 ## À faire / à demander
 
 - [ ] S'inscrire à AliExpress Portals et aux Partenaires Amazon, puis coller les identifiants dans `js/data.js`
-- [ ] RCCM et NIF pour les mentions légales (`mentions-legales.html`, « à confirmer »)
+- [x] NIF dans les mentions légales (1001836730, particulier ; pas de RCCM)
 - [ ] Une vraie photo de Pierre pour la page À propos (emplacement prévu en commentaire)
 - [ ] Domaine propre (par exemple laana.pierredegboevi.com) si souhaité
 
