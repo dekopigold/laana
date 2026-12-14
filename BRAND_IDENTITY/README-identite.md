@@ -3,7 +3,7 @@
 Fait avec le skill `premium-brand-identity-studio` (mode A, Pierre absent : hypothèses ci-dessous, territoire choisi sans vote).
 
 ## Hypothèses (à valider)
-- Nom : **Laana** (le dépôt GitHub s'appelle `Laane`).
+- Nom : **Laana**.
 - Secteur : site d'affiliation, guides d'achat du matériel des petits commerces (caisse, code-barres, tickets, courant, solaire).
 - Cible : commerçants et gérants de boutiques en Afrique de l'Ouest francophone, d'abord Lomé.
 - Perception visée : un conseil honnête, clair, qui fait gagner de l'argent. Pas un site de promo.
