@@ -11,6 +11,7 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 | Pour… | Modifier |
 |---|---|
 | Ajouter vos identifiants affiliés | `js/data.js`, objet `AFFILIATION` (`amazonTag`, `aliexpressParam`) |
+| Changer le lien affilié systeme.io | `index.html`, section `vendre-en-ligne` |
 | Changer le numéro WhatsApp ou l'avertissement | `js/data.js`, objet `SITE` |
 | Couleurs, polices | `css/style.css`, bloc `:root` |
 | Ajouter un guide | copier une page de `guides/`, puis l'ajouter au menu, à l'accueil, au pied de page, à `sitemap.xml` et à `llms.txt` |

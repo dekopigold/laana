@@ -165,3 +165,8 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 .produit .px { font-family: var(--titres); font-size: 1.25rem; color: var(--encre); background: #FFF4E0; align-self: flex-start; padding: 2px 10px; border-radius: 6px; }
 .produit .ou { font-size: .82rem; }
 .produit .btn { margin-top: auto; align-self: flex-start; }
+
+/* Offre partenaire (accueil) */
+.offre { max-width: 720px; }
+.offre .btn { align-self: flex-start; }
+.offre .offre-mention { margin: 12px 0 0; font-size: .85rem; }
