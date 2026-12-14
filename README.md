@@ -42,3 +42,7 @@ Les cartes « Prix relevés en Afrique de l'Ouest » des guides viennent de Jumi
 
 - Ces liens Jumia ne sont pas encore affiliés (`rel="nofollow"`). Jumia a un programme d'affiliation (à vérifier pour la Côte d'Ivoire) : une fois inscrit, remplacer les liens et passer en `rel="sponsored nofollow noopener"`.
 - Aucune station d'énergie d'environ 1 000 Wh trouvée sur Jumia CI à cette date. Les prix AliExpress et Amazon n'ont pas pu être relevés (pages dynamiques) : les boutons ouvrent la recherche.
+
+## Générateur des pages
+
+Les pages HTML sont produites par `_build/build.py` (contenu des guides et prix dans `_build/contenu.py`). Modifier ces deux fichiers puis lancer `python -I _build/build.py` depuis la racine : une modification faite à la main dans un `.html` serait écrasée au prochain lancement. Augmenter `V` dans `build.py` quand le CSS ou le JS change.
