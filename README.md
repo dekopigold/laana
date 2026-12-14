@@ -34,3 +34,10 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 1. Search Console : ajouter la propriété `https://affiliation.pierredegboevi.com/` (balise HTML dans le `<head>` de `index.html`).
 2. Envoyer `sitemap.xml`.
 3. Demander l'indexation de l'accueil et des 4 guides.
+
+## Prix relevés (14/12/2026)
+
+Les cartes « Prix relevés en Afrique de l'Ouest » des guides viennent de Jumia Côte d'Ivoire (`contenu.py` du générateur, ou directement dans chaque page de `guides/`). Les prix changent : les relever à nouveau avant chaque mise à jour, avec la date.
+
+- Ces liens Jumia ne sont pas encore affiliés (`rel="nofollow"`). Jumia a un programme d'affiliation (à vérifier pour la Côte d'Ivoire) : une fois inscrit, remplacer les liens et passer en `rel="sponsored nofollow noopener"`.
+- Aucune station d'énergie d'environ 1 000 Wh trouvée sur Jumia CI à cette date. Les prix AliExpress et Amazon n'ont pas pu être relevés (pages dynamiques) : les boutons ouvrent la recherche.
