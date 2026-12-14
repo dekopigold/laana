@@ -1,1 +1,36 @@
-# laana
+# Laana : guides d'achat du matériel pour boutiques
+
+Site d'affiliation SEO en français : guides pour choisir un lecteur de codes-barres, une imprimante de tickets, un onduleur et un kit solaire pour une boutique au Togo. Les boutons renvoient vers AliExpress et Amazon avec des liens affiliés.
+
+En ligne : https://dekopigold.github.io/laana/
+
+Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS, JS sans compilation, 10 animations du module `animations-pme`). Logo et charte : skill `premium-brand-identity-studio` (dossier `BRAND_IDENTITY` de ce dépôt : logo SVG et PNG, palette, notes).
+
+## Pour… / Modifier
+
+| Pour… | Modifier |
+|---|---|
+| Ajouter vos identifiants affiliés | `js/data.js`, objet `AFFILIATION` (`amazonTag`, `aliexpressParam`) |
+| Changer le numéro WhatsApp ou l'avertissement | `js/data.js`, objet `SITE` |
+| Couleurs, polices | `css/style.css`, bloc `:root` |
+| Ajouter un guide | copier une page de `guides/`, puis l'ajouter au menu, à l'accueil, au pied de page, à `sitemap.xml` et à `llms.txt` |
+
+## À faire / à demander
+
+- [ ] S'inscrire à AliExpress Portals et aux Partenaires Amazon, puis coller les identifiants dans `js/data.js`
+- [ ] RCCM et NIF pour les mentions légales (`mentions-legales.html`, « à confirmer »)
+- [ ] Une vraie photo de Pierre pour la page À propos (emplacement prévu en commentaire)
+- [ ] Domaine propre (par exemple laana.pierredegboevi.com) si souhaité
+
+## Technique
+
+- Pages statiques, une page par sujet. Données structurées : Organization, WebSite, Article, BreadcrumbList, FAQPage, ItemList.
+- `sitemap.xml`, `robots.txt`, `llms.txt` (lisible par les assistants IA), `404.html`, image d'aperçu `img/og-image.png`.
+- Liens affiliés en `rel="sponsored nofollow noopener"`. Aucun prix fixe affiché : les prix changent, la recherche ouvre le prix du jour.
+- Publication : `.github/workflows/static.yml`, à chaque push sur `main`. Quand le CSS ou le JS change, augmenter `?v=` dans les pages.
+
+## Google
+
+1. Search Console : ajouter la propriété `https://dekopigold.github.io/laana/` (balise HTML dans le `<head>` de `index.html`).
+2. Envoyer `sitemap.xml`.
+3. Demander l'indexation de l'accueil et des 4 guides.

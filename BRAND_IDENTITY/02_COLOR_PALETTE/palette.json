@@ -1,0 +1,103 @@
+{
+  "brand": "Laana",
+  "colors": [
+    {
+      "role": "vert",
+      "hex": "#0F5C4D",
+      "rgb": [
+        15,
+        92,
+        77
+      ],
+      "cmyk": [
+        84,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "role": "ambre",
+      "hex": "#F2A93B",
+      "rgb": [
+        242,
+        169,
+        59
+      ],
+      "cmyk": [
+        0,
+        30,
+        76,
+        5
+      ]
+    },
+    {
+      "role": "encre",
+      "hex": "#14211E",
+      "rgb": [
+        20,
+        33,
+        30
+      ],
+      "cmyk": [
+        39,
+        0,
+        9,
+        87
+      ]
+    },
+    {
+      "role": "creme",
+      "hex": "#FAF7F0",
+      "rgb": [
+        250,
+        247,
+        240
+      ],
+      "cmyk": [
+        0,
+        1,
+        4,
+        2
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "a": "encre",
+      "b": "creme",
+      "ratio": 15.5,
+      "wcag": "AAA"
+    },
+    {
+      "a": "ambre",
+      "b": "encre",
+      "ratio": 8.3,
+      "wcag": "AAA"
+    },
+    {
+      "a": "vert",
+      "b": "creme",
+      "ratio": 7.38,
+      "wcag": "AAA"
+    },
+    {
+      "a": "vert",
+      "b": "ambre",
+      "ratio": 3.96,
+      "wcag": "AA gros texte"
+    },
+    {
+      "a": "vert",
+      "b": "encre",
+      "ratio": 2.1,
+      "wcag": "Échec"
+    },
+    {
+      "a": "ambre",
+      "b": "creme",
+      "ratio": 1.87,
+      "wcag": "Échec"
+    }
+  ]
+}
