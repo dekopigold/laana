@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from contenu import GUIDES, PRODUITS
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='7'
+V='8'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
@@ -111,6 +111,7 @@ def foot(depth, p=None):
 <a class="wa-float" href="https://wa.me/{WA}" data-wa="Bonjour, j'ai une question après avoir lu Laana." aria-label="Écrire sur WhatsApp">{WA_SVG}</a>
 <script src="{p}js/data.js?v={V}"></script>
 <script src="{p}js/main.js?v={V}"></script>
+<script src="{p}js/rotating-text.js?v={V}"></script>
 <script src="{p}js/animations-pme.js?v={V}" data-cartes=".carte, .repere" data-boutons=".btn, .wa-float" data-entete=".header" data-wa=".wa-float" data-bureau="(min-width: 900px)" data-apparition=".bloc, .carte, .repere" data-sans=""></script>
 </body>
 </html>
@@ -186,6 +187,7 @@ s+=f'''<section class="hero">
   <div class="wrap hero-contenu">
     <p class="sur-titre">Guides d'achat pour commerçants</p>
     <h1>Équiper sa boutique sans se tromper d'achat</h1>
+    <p class="rt-ligne">Bien choisir son <span class="rt" data-mots="lecteur de codes-barres|imprimante de tickets|onduleur|kit solaire" data-intervalle="2600">lecteur de codes-barres</span><span class="sr-only">lecteur de codes-barres, imprimante de tickets, onduleur ou kit solaire</span></p>
     <p class="chapo">Lecteur de codes-barres, imprimante de tickets, onduleur, solaire : je vous dis quoi regarder avant de payer, avec des mots simples.</p>
     <div class="hero-btns"><a class="btn btn-ambre" href="#guides">Voir les guides</a><a class="btn btn-ligne-clair" href="methode.html">Comment je choisis</a></div>
   </div>

@@ -46,3 +46,7 @@ Les cartes « Prix relevés en Afrique de l'Ouest » des guides viennent de Jumi
 ## Générateur des pages
 
 Les pages HTML sont produites par `_build/build.py` (contenu des guides et prix dans `_build/contenu.py`). Modifier ces deux fichiers puis lancer `python -I _build/build.py` depuis la racine : une modification faite à la main dans un `.html` serait écrasée au prochain lancement. Augmenter `V` dans `build.py` quand le CSS ou le JS change.
+
+## Composant tiers
+
+`js/rotating-text.js` est adapté en JavaScript sans bibliothèque du composant « Rotating Text » de React Bits (https://reactbits.dev), © David Haz, licence MIT + Commons Clause : utilisable dans ce site, mais le composant ne doit pas être revendu ou redistribué seul. Garder le commentaire de crédit en tête du fichier.

@@ -175,3 +175,13 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 .page-404 { text-align: left; }
 .code-404 { font-family: var(--titres); font-size: clamp(4rem, 14vw, 7rem); line-height: 1; color: var(--vert); margin: 0 0 8px; }
 .btns-404 { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+/* Texte qui tourne (adapté de React Bits « Rotating Text ») */
+.rt-ligne { font-family: var(--titres); font-size: clamp(1.15rem, 3vw, 1.5rem); margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #fff; }
+.rt { display: inline-flex; overflow: hidden; background: var(--ambre); color: var(--encre); border-radius: 8px; padding: .12em .4em; min-height: 1.5em; align-items: center; white-space: nowrap; }
+.rt-mot { display: inline-flex; }
+.rt-car { display: inline-block; transform: translateY(110%); transition: transform .42s cubic-bezier(.2, .9, .3, 1.2); }
+.rt-in .rt-car { transform: translateY(0); }
+.rt-out .rt-car { transform: translateY(-130%); transition-duration: .3s; }
+@media (prefers-reduced-motion: reduce) { .rt-car { transform: none; transition: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
