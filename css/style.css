@@ -64,7 +64,7 @@ p { margin: 0 0 1em; }
 
 /* Haut de page : aplat vert, sans dégradé */
 .hero { position: relative; overflow: hidden; background: var(--vert-fonce); color: #fff; margin-top: -76px; min-height: 600px; min-height: min(92svh, 760px); display: flex; align-items: flex-end; }
-.hero-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero-fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 74, 62, .35) 0%, rgba(11, 74, 62, .7) 45%, rgba(11, 74, 62, .95) 100%); }
 @media (min-width: 900px) { .hero-voile { background: linear-gradient(90deg, rgba(11, 74, 62, .95) 0%, rgba(11, 74, 62, .78) 42%, rgba(11, 74, 62, .1) 78%), linear-gradient(0deg, rgba(11, 74, 62, .55), transparent 40%); } }
 .hero-contenu { position: relative; padding: 140px 0 64px; }
