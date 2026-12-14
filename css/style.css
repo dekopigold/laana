@@ -170,3 +170,8 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 .offre { max-width: 720px; }
 .offre .btn { align-self: flex-start; }
 .offre .offre-mention { margin: 12px 0 0; font-size: .85rem; }
+
+/* Page 404 */
+.page-404 { text-align: left; }
+.code-404 { font-family: var(--titres); font-size: clamp(4rem, 14vw, 7rem); line-height: 1; color: var(--vert); margin: 0 0 8px; }
+.btns-404 { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
