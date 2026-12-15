@@ -206,3 +206,19 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 /* Le bouton flottant ne cache plus la fin du texte sur téléphone */
 @media (max-width: 700px) { body { padding-bottom: 84px; } }
 .btn-wa-entete { white-space: nowrap; }
+
+/* Formulaire de contact (ouvre WhatsApp) */
+.chapo-simple { font-size: 1.1rem; color: var(--gris); max-width: 640px; }
+.form-contact { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 14px; padding: 22px; max-width: 640px; }
+.champ { margin: 0 0 18px; border: 0; padding: 0; }
+.champ label, .champ legend { display: block; font-weight: 600; margin-bottom: 6px; }
+.facultatif { font-weight: 400; color: var(--gris); }
+.champ input[type=text], .champ select, .champ textarea { width: 100%; font: inherit; color: var(--encre); background: var(--creme); border: 1px solid #CFC8B8; border-radius: 8px; padding: 11px 12px; min-height: 46px; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: 3px solid var(--ambre); outline-offset: 1px; border-color: var(--vert); }
+.cases { display: grid; gap: 8px; }
+@media (min-width: 560px) { .cases { grid-template-columns: 1fr 1fr; } }
+.case { display: flex !important; gap: 10px; align-items: center; font-weight: 400 !important; margin: 0 !important; padding: 8px 10px; border: 1px solid var(--ligne); border-radius: 8px; cursor: pointer; }
+.case input { width: 20px; height: 20px; accent-color: var(--vert); }
+.form-contact .btn { width: 100%; cursor: pointer; font-size: 1.05rem; }
+.form-erreur { color: #A33A1F; font-weight: 600; }
+.vers-contact { background: var(--blanc); border: 1px solid var(--ligne); border-radius: 12px; padding: 14px 16px; margin-bottom: 32px; }

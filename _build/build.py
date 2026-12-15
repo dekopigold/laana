@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from contenu import GUIDES, PRODUITS, CONVERSION
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='10'
+V='11'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
@@ -82,6 +82,7 @@ def nav(depth, actif, p=None):
         <li class="ap-deroule ap-deroule--plat"><a href="{p}index.html#guides"{ga}>Guides</a><button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-guides" aria-label="Liste des guides"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><ul class="ap-deroule-menu" id="menu-guides">{sous}</ul></li>
         {li('methode.html','Ma méthode','methode')}
         {li('a-propos.html','À propos','apropos')}
+        {li('contact.html','Contact','contact')}
       </ul>
     </nav>
     <a class="btn btn-wa-entete" href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-entete">Conseil gratuit</a>
@@ -105,6 +106,7 @@ def foot(depth, p=None):
     </nav>
     <div class="pied-contact">
       <a href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-pied">WhatsApp : +228 91 51 20 41</a>
+      <a href="{p}contact.html">Formulaire de contact</a>
       <a href="{p}methode.html">Comment je choisis</a>
       <a class="realise" href="https://produits.pierredegboevi.com" target="_blank" rel="noopener"><img src="{p}img/logo-dekopi.svg" width="28" height="28" alt="" loading="lazy">Site réalisé par DEKOPI GOLD</a>
     </div>
@@ -223,6 +225,7 @@ s+=f'''  </div>
   </div>
 </section>
 <section class="wrap section faq" aria-labelledby="faq-t">
+  <p class="vers-contact">Vous préférez remplir un formulaire ? <a href="contact.html">Décrivez votre boutique en 1 minute</a>, je vous réponds sur WhatsApp.</p>
   <h2 id="faq-t">Questions fréquentes</h2>
   <details><summary>Le conseil sur WhatsApp est-il payant ?</summary><p>Non. Le conseil est gratuit et sans obligation d'achat. C'est moi qui réponds, et votre numéro ne sert qu'à vous répondre.</p></details>
   <details><summary>Laana vend-il les produits ?</summary><p>Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous.</p></details>
@@ -300,9 +303,36 @@ s+='</ul><p class="btns-404"><a class="btn btn-plein" href="/">Retour à l\'accu
 s+=foot(0,p='/')
 write('404.html',s)
 
+# ---------- Contact (formulaire qui ouvre WhatsApp avec le message rempli : pas de serveur, rien n'est stocké)
+COMMERCES=["Boutique","Quincaillerie","Dépôt (ciment, boissons, gaz…)","Pharmacie","Supermarché ou alimentation","Restaurant ou maquis","Autre"]
+MATERIEL=[g["court"] for g in GUIDES]+["Logiciel de caisse et de stock","Autre matériel"]
+BUDGETS=["Je ne sais pas encore","Moins de 50 000 FCFA","50 000 à 150 000 FCFA","150 000 à 500 000 FCFA","Plus de 500 000 FCFA"]
+ld={"@context":"https://schema.org","@graph":[ORG,WEBSITE,{"@type":"ContactPage","url":BASE+"contact.html","name":"Contacter Laana"}]}
+s=head("Contact · Laana : un conseil gratuit pour équiper votre boutique","Décrivez votre boutique et ce que vous cherchez : Pierre vous répond sur WhatsApp avec un conseil gratuit, sans obligation d'achat.",'contact.html',ld,0)+nav(0,'contact')
+s+=f'''<section class="wrap page-simple">
+<h1>Décrivez votre boutique, je vous dis quoi acheter</h1>
+<p class="chapo-simple">Remplissez ces quelques lignes. Le bouton ouvre WhatsApp avec votre message déjà écrit : vous n'avez plus qu'à l'envoyer.</p>
+<form class="form-contact bloc" data-form-wa novalidate>
+  <div class="champ"><label for="f-nom">Votre prénom</label><input id="f-nom" name="nom" type="text" autocomplete="given-name" required></div>
+  <div class="champ"><label for="f-commerce">Votre commerce</label><select id="f-commerce" name="commerce" required><option value="">Choisir…</option>{''.join(f'<option>{E(x)}</option>' for x in COMMERCES)}</select></div>
+  <div class="champ"><label for="f-lieu">Quartier ou ville <span class="facultatif">(facultatif)</span></label><input id="f-lieu" name="lieu" type="text" autocomplete="address-level2" placeholder="Par exemple : Agoè, Lomé"></div>
+  <fieldset class="champ"><legend>Ce que vous cherchez</legend><div class="cases">{''.join(f'<label class="case"><input type="checkbox" name="materiel" value="{E(x)}"> {E(x)}</label>' for x in MATERIEL)}</div></fieldset>
+  <div class="champ"><label for="f-besoin">Votre besoin en quelques mots</label><textarea id="f-besoin" name="besoin" rows="4" placeholder="Par exemple : je veux scanner les articles à la caisse, j'ai un ordinateur portable et des coupures le soir."></textarea></div>
+  <div class="champ"><label for="f-budget">Votre budget</label><select id="f-budget" name="budget">{''.join(f'<option>{E(x)}</option>' for x in BUDGETS)}</select></div>
+  <p class="form-erreur" role="alert" hidden>Indiquez au moins votre prénom et votre commerce.</p>
+  <button class="btn btn-plein" type="submit" data-suivi="formulaire-contact">Envoyer sur WhatsApp</button>
+  <p class="micro">{MICRO_WA} Rien n'est enregistré sur ce site : votre message part seulement quand vous l'envoyez dans WhatsApp.</p>
+  <noscript><p>Le formulaire a besoin de JavaScript. Écrivez-moi directement sur WhatsApp au <a href="https://wa.me/{WA}">+228 91 51 20 41</a>.</p></noscript>
+</form>
+<div class="bloc"><h2>Mes engagements</h2>{engagements()}</div>
+<div class="bloc"><h2>Vous préférez écrire directement ?</h2><p>WhatsApp : <a href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-contact">+228 91 51 20 41</a></p></div>
+</section>
+'''+foot(0)
+write('contact.html',s)
+
 # ---------- sitemap, robots, llms
-pages=['','guides/'+GUIDES[0]["slug"]+'.html']+[f'guides/{g["slug"]}.html' for g in GUIDES[1:]]+['methode.html','a-propos.html','mentions-legales.html']
+pages=['','guides/'+GUIDES[0]["slug"]+'.html']+[f'guides/{g["slug"]}.html' for g in GUIDES[1:]]+['contact.html','methode.html','a-propos.html','mentions-legales.html']
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{MAJ_ISO}</lastmod></url>\n' for p in pages)+'</urlset>\n')
 write('robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
-write('llms.txt','# Laana\n\n> Guides d\'achat en français du matériel pour petits commerces au Togo et en Afrique de l\'Ouest : lecteur de codes-barres, imprimante de tickets, onduleur, kit solaire. Tenu par Pierre Kossi DEGBOEVI (DEKOPI GOLD, Lomé). Les liens vers les boutiques sont des liens affiliés.\n\n## Guides\n\n'+''.join(f'- [{g["titre"]}]({BASE}guides/{g["slug"]}.html): {g["meta"]}\n' for g in GUIDES)+f'\n## À propos\n\n- [Comment je choisis]({BASE}methode.html)\n- [À propos]({BASE}a-propos.html)\n')
+write('llms.txt','# Laana\n\n> Guides d\'achat en français du matériel pour petits commerces au Togo et en Afrique de l\'Ouest : lecteur de codes-barres, imprimante de tickets, onduleur, kit solaire. Tenu par Pierre Kossi DEGBOEVI (DEKOPI GOLD, Lomé). Les liens vers les boutiques sont des liens affiliés.\n\n## Guides\n\n'+''.join(f'- [{g["titre"]}]({BASE}guides/{g["slug"]}.html): {g["meta"]}\n' for g in GUIDES)+f'\n## À propos\n\n- [Contact]({BASE}contact.html)\n- [Comment je choisis]({BASE}methode.html)\n- [À propos]({BASE}a-propos.html)\n')
 print('ok')

@@ -35,12 +35,34 @@
     gc.setAttribute('data-goatcounter', 'https://' + SITE.goatcounter + '.goatcounter.com/count');
     d.head.appendChild(gc);
     d.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-suivi]');
+      var a = e.target.closest('[data-suivi]');
       if (!a || !window.goatcounter || !window.goatcounter.count) return;
       var page = location.pathname.replace(/\/$/, '/accueil').split('/').pop().replace('.html', '') || 'accueil';
       window.goatcounter.count({ path: 'clic-' + a.getAttribute('data-suivi') + '-' + page, title: a.textContent.trim(), event: true });
     });
   }
+
+  // Formulaire de contact : compose le message et ouvre WhatsApp (rien n'est envoyé à un serveur)
+  d.querySelectorAll('form[data-form-wa]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { var c = f.elements[n]; return c ? c.value.trim() : ''; };
+      var err = f.querySelector('.form-erreur');
+      if (!v('nom') || !v('commerce')) {
+        if (err) err.hidden = false;
+        (v('nom') ? f.elements.commerce : f.elements.nom).focus();
+        return;
+      }
+      if (err) err.hidden = true;
+      var mat = [].slice.call(f.querySelectorAll('input[name="materiel"]:checked')).map(function (c) { return c.value; });
+      var lignes = ['Bonjour Pierre, je vous écris depuis le formulaire de Laana.', 'Prénom : ' + v('nom'), 'Commerce : ' + v('commerce')];
+      if (v('lieu')) lignes.push('Quartier ou ville : ' + v('lieu'));
+      if (mat.length) lignes.push('Je cherche : ' + mat.join(', '));
+      if (v('besoin')) lignes.push('Mon besoin : ' + v('besoin'));
+      if (v('budget')) lignes.push('Budget : ' + v('budget'));
+      window.open('https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener');
+    });
+  });
 
   // Menu téléphone
   var btn = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
