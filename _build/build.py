@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from contenu import GUIDES, PRODUITS
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='9'
+V='10'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
@@ -216,6 +216,12 @@ s+=f'''  </div>
     <a class="btn btn-plein" href="https://uptimerobot.com/?red=dekopi" target="_blank" rel="sponsored nofollow noopener">Surveiller mon site</a>
     <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formule payante, sans frais pour vous.</p>
   </div>
+  <div class="carte offre">
+    <h3>Kit Cerveau IA : un assistant qui connaît votre boutique</h3>
+    <p>Vous utilisez Claude pour écrire vos messages ou vos fiches produits ? Ce kit gratuit de Codelynx lui donne un dossier sur votre activité (offre, clients, façon de parler) qu'il lit avant chaque tâche, et le relie à vos outils comme Gmail, Notion ou Stripe. Une vidéo explique l'installation, même sans savoir coder.</p>
+    <a class="btn btn-plein" href="https://codelynx.dev/bras-droit/cerveau/skills" target="_blank" rel="sponsored nofollow noopener">Recevoir le kit gratuit</a>
+    <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formation payante de Codelynx, sans frais pour vous.</p>
+  </div>
   </div>
 </section>
 <section class="bande">
@@ -269,7 +275,7 @@ s+='''<section class="wrap page-simple">
 <h1>Mentions légales</h1>
 <div class="bloc" id="mentions"><h2>Éditeur</h2><p>Laana est édité par Pierre Kossi DEGBOEVI (DEKOPI GOLD), Lomé, Togo. Contact : WhatsApp +228 91 51 20 41.</p><p>NIF : 1001836730 (particulier).</p><h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p></div>
 <div class="bloc" id="confidentialite"><h2>Confidentialité</h2><p>Laana ne demande aucun compte, n'a pas de formulaire et ne dépose pas de cookie publicitaire. Aucune mesure d'audience n'est installée pour l'instant.</p><p>Quand vous cliquez sur un lien vers une boutique, celle-ci peut déposer ses propres cookies, en particulier pour reconnaître le lien affilié. Ses règles de confidentialité s'appliquent alors.</p><p>Si vous écrivez sur WhatsApp, votre numéro et votre message ne servent qu'à vous répondre.</p></div>
-<div class="bloc" id="affiliation"><h2>Liens affiliés</h2><p>Les boutons « Voir les offres » et « Comparer » sont des liens affiliés, comme les boutons « Créer mon compte gratuit » (systeme.io) et « Surveiller mon site » (UptimeRobot). Si vous achetez après avoir cliqué, la boutique peut verser une commission à Laana. Le prix ne change pas pour vous. Ces liens portent l'attribut « sponsored ».</p><p>Programmes utilisés : systeme.io, UptimeRobot ; <span class="a-confirmer">à confirmer</span> (AliExpress Portals, Partenaires Amazon).</p></div>
+<div class="bloc" id="affiliation"><h2>Liens affiliés</h2><p>Les boutons « Voir les offres » et « Comparer » sont des liens affiliés, comme les boutons « Créer mon compte gratuit » (systeme.io) et « Surveiller mon site » (UptimeRobot) et « Recevoir le kit gratuit » (Codelynx). Si vous achetez après avoir cliqué, la boutique peut verser une commission à Laana. Le prix ne change pas pour vous. Ces liens portent l'attribut « sponsored ».</p><p>Programmes utilisés : systeme.io, UptimeRobot, Codelynx ; <span class="a-confirmer">à confirmer</span> (AliExpress Portals, Partenaires Amazon).</p></div>
 </section>
 '''+foot(0)
 write('mentions-legales.html',s)
