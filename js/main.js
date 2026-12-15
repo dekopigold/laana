@@ -27,6 +27,21 @@
     }
   });
 
+  // Statistiques : clics WhatsApp et affiliés comptés comme événements GoatCounter
+  if (SITE.goatcounter) {
+    var gc = d.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://' + SITE.goatcounter + '.goatcounter.com/count');
+    d.head.appendChild(gc);
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-suivi]');
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      var page = location.pathname.replace(/\/$/, '/accueil').split('/').pop().replace('.html', '') || 'accueil';
+      window.goatcounter.count({ path: 'clic-' + a.getAttribute('data-suivi') + '-' + page, title: a.textContent.trim(), event: true });
+    });
+  }
+
   // Menu téléphone
   var btn = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
   if (btn && nav) {

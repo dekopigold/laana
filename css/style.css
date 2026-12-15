@@ -186,3 +186,23 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 .rt-out .rt-car { transform: translateY(-130%); transition-duration: .3s; }
 @media (prefers-reduced-motion: reduce) { .rt-car { transform: none; transition: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Conversion : accroche, encadré WhatsApp du milieu de guide, engagements, prix à Lomé */
+.hero-micro { margin: 12px 0 0; font-size: .95rem; color: rgba(255,255,255,.88); }
+.accroche { font-weight: 600; color: var(--vert-fonce); border-left: 4px solid var(--ambre); padding-left: 12px; }
+.encart-wa { display: grid; gap: 16px; align-items: center; background: #E8F3EF; border: 1px solid #CFE3DB; border-radius: 14px; padding: 22px; }
+.encart-wa h2 { font-size: 1.35rem; }
+.encart-wa p { margin-bottom: .6em; }
+.encart-wa .urgence { font-size: .95rem; color: var(--gris); margin: 0; }
+.encart-wa-action .btn { width: 100%; }
+.micro { font-size: .85rem; color: var(--gris); margin: 8px 0 0; }
+@media (min-width: 760px) { .encart-wa { grid-template-columns: 1.4fr 1fr; } }
+.engagements { list-style: none; padding: 0; margin: 0 0 1em; }
+.engagements li { position: relative; padding-left: 26px; margin-bottom: 6px; }
+.engagements li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--ambre); font-weight: 700; }
+.engagements-clair { margin-top: 18px; font-size: .95rem; color: rgba(255,255,255,.92); }
+.prix-lome { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--blanc); border: 1px dashed var(--ambre); border-radius: 12px; padding: 14px 16px; margin-top: 8px; }
+.prix-lome p { margin: 0; flex: 1 1 260px; }
+/* Le bouton flottant ne cache plus la fin du texte sur téléphone */
+@media (max-width: 700px) { body { padding-bottom: 84px; } }
+.btn-wa-entete { white-space: nowrap; }

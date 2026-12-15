@@ -7,7 +7,7 @@ GUIDES = [
 "title":"Lecteur de codes-barres pour boutique : comment bien choisir (guide 2026)",
 "meta":"1D ou 2D, filaire ou sans fil, socle : les points à vérifier avant d'acheter un lecteur de codes-barres pour une boutique ou une quincaillerie au Togo.",
 "img":"scan",
-"intro":"Un lecteur de codes-barres fait gagner du temps à la caisse et évite les erreurs de prix. Encore faut-il qu'il lise vos étiquettes et qu'il marche avec votre logiciel. Voici ce que je regarde avant d'en conseiller un.",
+"intro":"Chaque prix tapé à la main est une erreur possible et un client qui attend. Voici comment choisir un lecteur qui lit vos étiquettes et marche avec votre logiciel du premier coup.",
 "enbref":["Prenez un lecteur 2D si vous voulez lire les QR codes ou des codes affichés sur un écran de téléphone.",
 "Le mode « clavier USB » (HID) fonctionne avec presque tous les logiciels de caisse, sans pilote.",
 "Le sans-fil est utile pour l'inventaire en rayon ; à la caisse, un modèle filaire sur socle suffit."],
@@ -29,7 +29,7 @@ GUIDES = [
 "title":"Imprimante ticket de caisse thermique 58 ou 80 mm : bien choisir (guide 2026)",
 "meta":"Largeur 58 ou 80 mm, USB, Bluetooth ou réseau, coupe automatique, tiroir-caisse : le guide pour choisir une imprimante thermique de tickets.",
 "img":"ticket",
-"intro":"L'imprimante de tickets est souvent achetée en dernier, puis on découvre qu'elle n'imprime pas depuis le logiciel ou que ses rouleaux sont introuvables. Ces quelques points évitent ces deux surprises.",
+"intro":"L'imprimante de tickets est souvent achetée en dernier, puis on découvre qu'elle n'imprime pas depuis le logiciel, ou que ses rouleaux sont introuvables à Lomé. Quatre points suffisent pour éviter ces deux surprises.",
 "enbref":["Une imprimante thermique n'utilise ni encre ni ruban : seulement des rouleaux de papier thermique.",
 "80 mm est la largeur des caisses de supermarché ; 58 mm suffit pour des tickets courts et les modèles portables.",
 "Vérifiez qu'elle comprend les commandes ESC/POS : c'est le langage que la plupart des logiciels de caisse utilisent."],
@@ -51,7 +51,7 @@ GUIDES = [
 "title":"Onduleur pour ordinateur de caisse : puissance, autonomie et type (guide 2026)",
 "meta":"VA ou watts, onduleur off-line, line-interactive ou on-line, autonomie réelle, batterie : comment choisir un onduleur contre les coupures de courant.",
 "img":"onduleur",
-"intro":"Une coupure de courant au milieu d'une vente peut abîmer un fichier ou un disque. L'onduleur ne sert pas à travailler des heures sans courant : il laisse le temps d'enregistrer et d'éteindre proprement. Voici comment le choisir sans payer trop.",
+"intro":"Une coupure au mauvais moment peut effacer les ventes du jour ou abîmer le disque de l'ordinateur. L'onduleur ne sert pas à travailler des heures sans courant : il vous laisse le temps d'enregistrer et d'éteindre proprement. Voici comment le choisir sans payer trop.",
 "enbref":["Additionnez la puissance en watts de ce qui sera branché, puis prenez un onduleur qui donne au moins un tiers de plus.",
 "Là où la tension varie beaucoup, prenez un modèle « line-interactive » avec régulation (AVR).",
 "La batterie s'use : prévoyez de la changer tous les 2 à 4 ans selon l'usage et la chaleur."],
@@ -73,7 +73,7 @@ GUIDES = [
 "title":"Kit solaire ou station d'énergie pour boutique : le calcul simple (guide 2026)",
 "meta":"Calculer sa consommation, choisir la batterie (Wh, lithium LiFePO4), l'onduleur pur sinus et la puissance du panneau solaire pour une boutique au Togo.",
 "img":"solaire",
-"intro":"Avec les coupures, beaucoup de commerçants pensent au solaire. Le bon kit est celui qui couvre votre consommation réelle, ni plus ni moins. Le calcul tient sur une feuille : je vous le montre avec un exemple.",
+"intro":"Un kit trop petit vous lâche au pire moment, un kit trop grand vous coûte pour rien. Le bon kit couvre votre consommation réelle, ni plus ni moins. Le calcul tient sur une feuille : je vous le montre avec un exemple.",
 "enbref":["Commencez par la consommation : puissance de chaque appareil multipliée par ses heures d'usage par jour.",
 "Une batterie lithium LiFePO4 coûte plus cher au départ mais supporte beaucoup plus de cycles qu'une batterie au plomb.",
 "Pour l'ordinateur et la box, prenez une sortie « pur sinus »."],
@@ -106,4 +106,46 @@ PRODUITS = {
 "kit-solaire-boutique":[
  ("Oraimo PowerSolar 382","Batterie LiFePO4 avec petit panneau de 10 W, ampoules LED et charge de téléphone. Pour l'éclairage, pas pour un ordinateur.","34 200 FCFA","Jumia Côte d'Ivoire",J+"power-solar-oraimo-mpg1080695.html"),
  ("Panneau solaire 200 W 12 V monocristallin","Vmp 22 V, Voc 26,6 V : vérifiez que l'entrée solaire de votre station accepte ces valeurs.","65 000 FCFA","Jumia Côte d'Ivoire · vendeur récent, sans avis",J+"generic-panneau-200w-30418287.html")],
+}
+
+# Textes de conversion par guide (titre affiché, accroche, encadré WhatsApp du milieu, message prérempli).
+# Le champ "titre" des guides reste utilisé pour les listes, le menu et les données structurées.
+# Les montants des accroches sont des calculs d'exemple, présentés comme tels.
+CONVERSION = {
+"lecteur-code-barres":{
+ "h1":"Lecteur de codes-barres : arrêtez de perdre de l'argent à la caisse",
+ "accroche":"Exemple : une erreur de 500 FCFA par jour à la caisse, c'est 15 000 FCFA par mois. Souvent plus que le prix d'un lecteur.",
+ "encart_t":"Pas sûr que le lecteur marche avec votre caisse ?",
+ "encart_p":"Dites-moi votre logiciel (ou Excel) et ce que vous scannez : je vérifie avant que vous payiez.",
+ "encart_b":"Vérifier avec Pierre sur WhatsApp",
+ "urgence":"Un lecteur réglé en QWERTY écrit des symboles à la place des chiffres. Deux minutes de vérification avant l'achat vous évitent un appareil inutile.",
+ "wa":"Bonjour Pierre, je viens du guide Lecteur de codes-barres sur Laana.\nMon commerce : \nJe scanne à la caisse ou en rayon : \nMon logiciel de caisse (ou Excel) : ",
+},
+"imprimante-ticket":{
+ "h1":"Imprimante de tickets : évitez celle qui reste dans son carton",
+ "accroche":"58 ou 80 mm : si vous vous trompez de largeur, vous aurez une imprimante sans papier.",
+ "encart_t":"58 ou 80 mm ? USB ou Bluetooth ?",
+ "encart_p":"Envoyez-moi la photo de votre ticket actuel ou le nom de votre logiciel : je vous dis quelle imprimante et quels rouleaux prendre.",
+ "encart_b":"Trouver la bonne imprimante avec Pierre",
+ "urgence":"Gardez toujours un carton de rouleaux d'avance : une imprimante sans papier un samedi, c'est une caisse à la main.",
+ "wa":"Bonjour Pierre, je viens du guide Imprimante de tickets sur Laana.\nMon commerce : \nJ'imprime depuis un ordinateur ou un téléphone : \nMon logiciel de caisse : \nLargeur de mon ticket actuel (si je sais) : ",
+},
+"onduleur-boutique":{
+ "h1":"Onduleur : ne perdez plus votre journée de ventes à cause d'une coupure",
+ "accroche":"Un onduleur coûte moins cher qu'un disque dur à remplacer et que les ventes du jour à ressaisir.",
+ "encart_t":"Pas sûr de la puissance ?",
+ "encart_p":"Envoyez-moi la liste de ce que vous branchez (ou une photo de votre multiprise) : je vous dis quelle puissance prendre.",
+ "encart_b":"Calculer la bonne puissance avec Pierre",
+ "urgence":"La prochaine coupure ne prévient pas. Un onduleur se choisit avant, pas le jour où l'ordinateur s'éteint en pleine vente.",
+ "wa":"Bonjour Pierre, je viens du guide Onduleur sur Laana.\nMon commerce : \nCe que je veux brancher : \nDurée des coupures chez moi : \nMon budget (FCFA) : ",
+},
+"kit-solaire-boutique":{
+ "h1":"Kit solaire pour boutique : continuez à vendre quand le courant part",
+ "accroche":"Un panneau sans la bonne batterie, c'est du courant le jour et le noir le soir.",
+ "encart_t":"Envie d'être sûr du calcul ?",
+ "encart_p":"Dites-moi vos appareils et vos heures de coupure : je dimensionne le kit avec vous.",
+ "encart_b":"Dimensionner mon kit avec Pierre",
+ "urgence":"Un kit se prépare avant les longues coupures, pas pendant : la livraison et l'installation prennent du temps.",
+ "wa":"Bonjour Pierre, je viens du guide Kit solaire sur Laana.\nMon commerce : \nMes appareils : \nHeures de coupure par jour : \nMon budget (FCFA) : ",
+},
 }

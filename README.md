@@ -13,6 +13,9 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 | Ajouter vos identifiants affiliés | `js/data.js`, objet `AFFILIATION` (`amazonTag`, `aliexpressParam`) |
 | Changer le lien affilié systeme.io | `index.html`, section `vendre-en-ligne` |
 | Changer le numéro WhatsApp ou l'avertissement | `js/data.js`, objet `SITE` |
+| Activer les statistiques (clics WhatsApp et affiliés) | créer un compte gratuit sur goatcounter.com, puis coller son code dans `js/data.js`, `SITE.goatcounter`. Chaque bouton suivi porte `data-suivi` ; les clics apparaissent comme événements `clic-<bouton>-<page>`. Mettre aussi à jour le paragraphe Confidentialité (`build.py`) |
+| Textes de conversion d'un guide (titre affiché, accroche, encadré WhatsApp, message prérempli) | `_build/contenu.py`, dictionnaire `CONVERSION` |
+| Engagements, messages WhatsApp généraux | `_build/build.py`, `ENGAGEMENTS`, `WA_GENERAL`, `WA_ACCUEIL` |
 | Couleurs, polices | `css/style.css`, bloc `:root` |
 | Ajouter un guide | copier une page de `guides/`, puis l'ajouter au menu, à l'accueil, au pied de page, à `sitemap.xml` et à `llms.txt` |
 
@@ -21,6 +24,8 @@ Construit avec les skills `site-vitrine-pme` et `site-client-pierre` (HTML, CSS,
 - [ ] S'inscrire à AliExpress Portals et aux Partenaires Amazon, puis coller les identifiants dans `js/data.js`
 - [x] NIF dans les mentions légales (1001836730, particulier ; pas de RCCM)
 - [ ] Une vraie photo de Pierre pour la page À propos (emplacement prévu en commentaire)
+- [ ] Héberger la photo de l'accueil dans `img/` au lieu de la charger depuis Unsplash (plus rapide en 3G)
+- [ ] Ajouter des témoignages réels (prénom, métier, quartier, accord écrit) quand il y en a : aucun bloc témoignages tant qu'il n'y en a pas
 - [x] Domaine propre : affiliation.pierredegboevi.com (CNAME Cloudflare en DNS only vers dekopigold.github.io)
 
 ## Technique
