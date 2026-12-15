@@ -52,7 +52,7 @@ def head(title, desc, path, extra_ld, depth, p=None, robots=''):
 <link rel="icon" href="{p}img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{p}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <link rel="preload" href="{p}fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}css/animations-pme.css?v={V}">
 <link rel="stylesheet" href="{p}css/style.css?v={V}">
@@ -194,11 +194,19 @@ for i,g in enumerate(GUIDES):
     write(path,s)
 
 # ---------- Accueil
+# Photo d'accueil (Pexels, licence gratuite). Changer HERO_CHOIX pour en prendre une autre.
+HEROS={
+ "comptoir":{"src":"https://images.pexels.com/photos/30019690/pexels-photo-30019690.jpeg","w":2880,"h":1920,"pos":"center","alt":"Jeune commerçant accoudé au comptoir de sa boutique","auteur":"Muhammad-Taha Ibrahim","auteur_url":"https://www.pexels.com/@planeteelevene/","page":"https://www.pexels.com/photo/young-shopkeeper-in-abuja-market-30019690/"},
+ "epicerie":{"src":"https://images.pexels.com/photos/30020992/pexels-photo-30020992.jpeg","w":1920,"h":2880,"pos":"center 30%","alt":"Commerçant dans son épicerie aux rayons remplis","auteur":"Muhammad-Taha Ibrahim","auteur_url":"https://www.pexels.com/@planeteelevene/","page":"https://www.pexels.com/photo/nigerian-shopkeeper-in-local-grocery-store-30020992/"},
+ "boutique":{"src":"https://images.pexels.com/photos/30848031/pexels-photo-30848031.jpeg","w":3024,"h":4032,"pos":"center 35%","alt":"Commerçant dans une petite boutique de quartier remplie de marchandises","auteur":"Kalz Michael","auteur_url":"https://www.pexels.com/@kalz-michael-1277172/","page":"https://www.pexels.com/photo/small-shop-interior-with-local-shopkeeper-30848031/"},
+}
+HERO_CHOIX="comptoir"
+H=HEROS[HERO_CHOIX]
 ld={"@context":"https://schema.org","@graph":[ORG,WEBSITE,{"@type":"ItemList","name":"Guides d'achat Laana","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f'guides/{g["slug"]}.html',"name":g["titre"]} for i,g in enumerate(GUIDES)]},
  {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le conseil sur WhatsApp est-il payant ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le conseil est gratuit et sans obligation d'achat. C'est moi qui réponds, et votre numéro ne sert qu'à vous répondre."}},{"@type":"Question","name":"Laana vend-il les produits ?","acceptedAnswer":{"@type":"Answer","text":"Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous."}},{"@type":"Question","name":"Les boutiques livrent-elles au Togo ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du vendeur. Vérifiez sur la fiche du produit que la livraison vers le Togo est proposée, son délai et les frais à l'arrivée."}}]}]}
 s=head("Laana : guides d'achat du matériel pour boutiques et commerces au Togo","Lecteur de codes-barres, imprimante de tickets, onduleur, kit solaire : des guides clairs pour équiper une boutique à Lomé et au Togo, sans se tromper.", '', ld,0)+nav(0,'accueil')
 s+=f'''<section class="hero">
-  <img class="hero-fond" src="https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1600" srcset="https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=800 800w, https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1280 1280w, https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1920 1920w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Mains d'une vendeuse qui encaisse une vente sur un terminal de caisse">
+  <img class="hero-fond" src="{H["src"]}?auto=compress&amp;cs=tinysrgb&amp;w=1600" srcset="{H["src"]}?auto=compress&amp;cs=tinysrgb&amp;w=800 800w, {H["src"]}?auto=compress&amp;cs=tinysrgb&amp;w=1280 1280w, {H["src"]}?auto=compress&amp;cs=tinysrgb&amp;w=1920 1920w" sizes="100vw" width="{H["w"]}" height="{H["h"]}" fetchpriority="high" style="object-position:{H["pos"]}" alt="{H["alt"]}">
   <div class="hero-voile" aria-hidden="true"></div>
   <div class="wrap hero-contenu">
     <p class="sur-titre">Guides d'achat pour commerçants</p>
@@ -208,7 +216,7 @@ s+=f'''<section class="hero">
     <div class="hero-btns"><a class="btn btn-ambre" href="https://wa.me/{WA}" data-wa="{wa_attr(WA_ACCUEIL)}" data-suivi="whatsapp-accueil">Recevoir mon conseil sur WhatsApp</a><a class="btn btn-ligne-clair" href="#guides">Voir les guides</a></div>
     <p class="hero-micro">Dites-moi votre boutique, je vous dis quoi acheter. Gratuit, sans obligation d'achat.</p>
   </div>
-  <p class="hero-credit">Photo : <a href="https://unsplash.com/@simonkadula?utm_source=laana&amp;utm_medium=referral" target="_blank" rel="noopener">Simon Kadula</a> sur <a href="https://unsplash.com/photos/a-person-is-using-a-pos-machine-in-a-store--gkndM1GvSA?utm_source=laana&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
+  <p class="hero-credit">Photo : <a href="{H["auteur_url"]}" target="_blank" rel="noopener">{H["auteur"]}</a> sur <a href="{H["page"]}" target="_blank" rel="noopener">Pexels</a></p>
 </section>
 <section class="wrap section" id="guides" aria-labelledby="guides-t">
   <h2 id="guides-t">Les guides</h2>
