@@ -1,12 +1,23 @@
 import json, os, sys, html
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from contenu import GUIDES, PRODUITS
+from contenu import GUIDES, PRODUITS, CONVERSION
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='9'
+V='10'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
+
+def wa_attr(msg):
+    "Message prérempli pour data-wa : échappé, retours à la ligne conservés."
+    return E(msg).replace('\n','&#10;')
+
+WA_GENERAL="Bonjour Pierre, j'ai une question après avoir lu Laana.\nMon commerce : \nCe que je cherche : "
+WA_ACCUEIL="Bonjour Pierre, je veux équiper ma boutique.\nType de commerce : \nCe que j'ai déjà : \nCe que je cherche : \nBudget (FCFA) : "
+ENGAGEMENTS=["Conseil gratuit, sans obligation d'achat.","C'est moi qui réponds, pas un robot.","Votre numéro reste chez moi : jamais revendu, jamais ajouté à un groupe sans votre accord.","Si un produit ne convient pas à votre boutique, je vous le dis, même s'il me rapporte une commission."]
+def engagements(cls='engagements'):
+    return f'<ul class="{cls}">'+''.join(f'<li>{E(x)}</li>' for x in ENGAGEMENTS)+'</ul>'
+MICRO_WA="Gratuit, sans obligation d'achat. C'est Pierre lui-même qui vous répond."
 
 PICTOS={
 "scan":'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="30" width="6" height="60" fill="currentColor"/><rect x="34" y="30" width="3" height="60" fill="currentColor"/><rect x="42" y="30" width="8" height="60" fill="currentColor"/><rect x="56" y="30" width="3" height="60" fill="currentColor"/><rect x="64" y="30" width="5" height="60" fill="currentColor"/><rect x="75" y="30" width="3" height="60" fill="currentColor"/><rect x="83" y="30" width="7" height="60" fill="currentColor"/><rect x="94" y="30" width="4" height="60" fill="currentColor"/><rect x="12" y="58" width="96" height="4" fill="#F2A93B"/></svg>',
@@ -73,7 +84,7 @@ def nav(depth, actif, p=None):
         {li('a-propos.html','À propos','apropos')}
       </ul>
     </nav>
-    <a class="btn btn-wa-entete" href="https://wa.me/{WA}" data-wa="Bonjour, j'ai une question après avoir lu Laana.">WhatsApp</a>
+    <a class="btn btn-wa-entete" href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-entete">Conseil gratuit</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -93,7 +104,7 @@ def foot(depth, p=None):
       {''.join(f'<a href="{p}guides/{g["slug"]}.html">{g["court"]}</a>' for g in GUIDES)}
     </nav>
     <div class="pied-contact">
-      <a href="https://wa.me/{WA}" data-wa="Bonjour, j'ai une question après avoir lu Laana.">WhatsApp : +228 91 51 20 41</a>
+      <a href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-pied">WhatsApp : +228 91 51 20 41</a>
       <a href="{p}methode.html">Comment je choisis</a>
       <a class="realise" href="https://produits.pierredegboevi.com" target="_blank" rel="noopener"><img src="{p}img/logo-dekopi.svg" width="28" height="28" alt="" loading="lazy">Site réalisé par DEKOPI GOLD</a>
     </div>
@@ -108,7 +119,7 @@ def foot(depth, p=None):
     <p>© <span id="annee">2026</span> <span data-site="nom">Laana</span> · Site réalisé par <a href="https://produits.pierredegboevi.com/" target="_blank" rel="noopener">DEKOPI GOLD</a></p>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/{WA}" data-wa="Bonjour, j'ai une question après avoir lu Laana." aria-label="Écrire sur WhatsApp">{WA_SVG}</a>
+<a class="wa-float" href="https://wa.me/{WA}" data-wa="{wa_attr(WA_GENERAL)}" data-suivi="whatsapp-flottant" aria-label="Un doute avant d'acheter ? Écrire à Pierre sur WhatsApp" title="Un doute avant d'acheter ? Je réponds sur WhatsApp">{WA_SVG}</a>
 <script src="{p}js/data.js?v={V}"></script>
 <script src="{p}js/main.js?v={V}"></script>
 <script src="{p}js/rotating-text.js?v={V}"></script>
@@ -124,8 +135,8 @@ def aff_btn(q, cls='btn btn-plein'):
     from urllib.parse import quote_plus
     ali='https://fr.aliexpress.com/w/wholesale-'+quote_plus(q).replace('+','-')+'.html'
     ama='https://www.amazon.fr/s?k='+quote_plus(q)
-    return (f'<a class="{cls}" href="{ali}" data-aff="aliexpress" data-q="{E(q)}" target="_blank" rel="sponsored nofollow noopener">Voir les offres sur AliExpress</a>'
-            f'<a class="btn btn-ligne" href="{ama}" data-aff="amazon" data-q="{E(q)}" target="_blank" rel="sponsored nofollow noopener">Comparer sur Amazon</a>')
+    return (f'<a class="{cls}" href="{ali}" data-aff="aliexpress" data-q="{E(q)}" data-suivi="affilie-aliexpress" target="_blank" rel="sponsored nofollow noopener">Voir les offres sur AliExpress</a>'
+            f'<a class="btn btn-ligne" href="{ama}" data-aff="amazon" data-q="{E(q)}" data-suivi="affilie-amazon" target="_blank" rel="sponsored nofollow noopener">Comparer sur Amazon</a>')
 
 def write(path, s):
     f=os.path.join(R,path); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w').write(s)
@@ -137,59 +148,63 @@ for i,g in enumerate(GUIDES):
         {"@type":"Article","headline":g["titre"],"description":g["meta"],"inLanguage":"fr","datePublished":MAJ_ISO,"dateModified":MAJ_ISO,"author":{"@type":"Person","name":"Pierre Kossi DEGBOEVI","url":"https://pierredegboevi.com"},"publisher":{"@id":BASE+"#org"},"mainEntityOfPage":url,"image":BASE+"img/og-image.png"},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":BASE},{"@type":"ListItem","position":2,"name":"Guides","item":BASE+"#guides"},{"@type":"ListItem","position":3,"name":g["court"],"item":url}]},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}]}
+    c=CONVERSION[g["slug"]]; wa_g=wa_attr(c["wa"])
     s=head(g["title"],g["meta"],path,ld,1)+nav(1,'guides')
     s+=f'''<article class="guide">
 <header class="guide-tete">
   <div class="wrap guide-tete-grille">
     <div>
       <nav class="ariane" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a> › <a href="../index.html#guides">Guides</a> › <span>{g["court"]}</span></nav>
-      <h1>{g["titre"]}</h1>
+      <h1>{c["h1"]}</h1>
       <p class="chapo">{g["intro"]}</p>
-      <p class="maj">Mis à jour le <time datetime="{MAJ_ISO}">{MAJ}</time> · Par Pierre Kossi DEGBOEVI</p>
+      <p class="maj">Vérifié le <time datetime="{MAJ_ISO}">{MAJ}</time> par Pierre Kossi DEGBOEVI, qui installe ce matériel chez des commerçants de Lomé</p>
     </div>
     <div class="picto">{PICTOS[g["img"]]}</div>
   </div>
 </header>
 <div class="wrap guide-corps">
-  <aside class="divulgation" role="note">Cette page contient des liens affiliés : si vous achetez après avoir cliqué, Laana peut toucher une commission, sans frais pour vous. <a href="../mentions-legales.html#affiliation">En savoir plus</a></aside>
-  <section class="enbref bloc" aria-labelledby="enbref-t"><h2 id="enbref-t">En bref</h2><ul>{''.join(f"<li>{x}</li>" for x in g["enbref"])}</ul></section>
+  <section class="enbref bloc" aria-labelledby="enbref-t"><h2 id="enbref-t">En bref</h2><p class="accroche">{c["accroche"]}</p><ul>{''.join(f"<li>{x}</li>" for x in g["enbref"])}</ul></section>
+  <aside class="divulgation" role="note"><strong>Comment je suis payé :</strong> si vous achetez par mes liens, la boutique me verse une petite commission. Votre prix ne change pas, et mes critères non plus : aucun fabricant ne paie pour être conseillé ici. <a href="../mentions-legales.html#affiliation">En savoir plus</a></aside>
 '''
     for h2,body in g["sections"]:
         s+=f'  <section class="bloc"><h2>{h2}</h2>{body}</section>\n'
-    s+='  <section class="bloc"><h2>Ce qu\'il faut vérifier</h2><table class="verif"><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in g["tableau"])+'</tbody></table></section>\n'
+    s+='  <section class="bloc"><h2>Ce qu\'il faut vérifier</h2><p class="note">Montrez cette liste au vendeur avant de payer.</p><table class="verif"><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in g["tableau"])+'</tbody></table></section>\n'
+    s+=f'''  <aside class="encart-wa bloc" aria-label="Conseil sur WhatsApp"><div><h2>{c["encart_t"]}</h2><p>{c["encart_p"]}</p><p class="urgence">{c["urgence"]}</p></div><div class="encart-wa-action"><a class="btn btn-plein" href="https://wa.me/{WA}" data-wa="{wa_g}" data-suivi="whatsapp-milieu">{c["encart_b"]}</a><p class="micro">{MICRO_WA}</p></div></aside>\n'''
     pr=PRODUITS.get(g["slug"],[])
     if pr:
-        s+='  <section class="bloc"><h2>Prix relevés en Afrique de l\'Ouest</h2><p>Des modèles trouvés en ligne dans la sous-région, avec le prix affiché le <time datetime="'+MAJ_ISO+'">'+MAJ+'</time>. Les prix changent : vérifiez-les sur la fiche avant de commander.</p><div class="produits">'
+        s+='  <section class="bloc"><h2>Ordre de prix (relevé en Côte d\'Ivoire)</h2><p>Des modèles trouvés en ligne dans la sous-région, avec le prix affiché le <time datetime="'+MAJ_ISO+'">'+MAJ+'</time>. Ils donnent un ordre d\'idée : vérifiez le prix sur la fiche avant de commander.</p><div class="produits">'
         for n,d,px,ou,u in pr:
             s+=f'<div class="produit"><h3>{n}</h3><p>{d}</p><p class="px">{px}</p><p class="ou">{ou}</p><a class="btn btn-ligne" href="{u}" target="_blank" rel="nofollow noopener">Voir la fiche</a></div>'
         s+='</div>'
         if g["slug"]=="kit-solaire-boutique":
             s+='<p class="note">Je n\'ai pas trouvé de station d\'énergie d\'environ 1 000 Wh en vente sur Jumia Côte d\'Ivoire à cette date. Pour ce format, voyez les liens AliExpress et Amazon ci-dessous.</p>'
-        s+='<p class="note">Jumia Côte d\'Ivoire livre en Côte d\'Ivoire. Depuis le Togo, comparez avec les boutiques de Lomé ou les plateformes internationales ci-dessous.</p></section>\n'
+        s+='<p class="note">Jumia Côte d\'Ivoire livre en Côte d\'Ivoire. Depuis le Togo, comparez avec les boutiques de Lomé ou les plateformes internationales ci-dessous.</p>'
+        s+=f'<div class="prix-lome"><p>À Lomé, le prix change avec les arrivages. Demandez-moi le prix du jour avant de vous déplacer.</p><a class="btn btn-ligne" href="https://wa.me/{WA}" data-wa="{wa_attr("Bonjour Pierre, je viens du guide " + g["court"] + " sur Laana.\nJe voudrais le prix du jour à Lomé pour : ")}" data-suivi="whatsapp-prix">Demander le prix du jour à Lomé</a></div></section>\n'
     s+='  <section class="bloc"><h2>Mes repères selon votre boutique</h2><p>Je ne mets pas de prix fixe ici : ils changent chaque semaine et selon la livraison. Les liens ouvrent une recherche déjà filtrée ; comparez les fiches avec la liste ci-dessus.</p><div class="reperes">'
     for t,d,q in g["reperes"]:
         s+=f'<div class="repere"><h3>{t}</h3><p>{d}</p><div class="repere-btns">{aff_btn(q)}</div></div>'
-    s+='</div><p class="note">Avant de commander, vérifiez que la livraison vers le Togo est proposée, son délai et les frais éventuels à l\'arrivée.</p></section>\n'
+    s+=f'</div><p class="note">Avant de payer, vérifiez que la livraison vers le Togo est proposée, son délai et les frais à l\'arrivée. Une commande en ligne peut mettre plusieurs semaines à arriver : commandez avant d\'en avoir besoin, pas le jour de la panne. Un doute sur un vendeur ? <a href="https://wa.me/{WA}" data-wa="{wa_attr("Bonjour Pierre, je viens du guide " + g["court"] + " sur Laana.\nPouvez-vous vérifier ce produit avant que je commande ?\nLien : ")}" data-suivi="whatsapp-verifier-lien">Envoyez-moi le lien</a>, je regarde.</p></section>\n'
     s+='  <section class="bloc faq"><h2>Questions fréquentes</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in g["faq"])+'</section>\n'
     autres=[x for x in GUIDES if x is not g]
     s+='  <section class="bloc"><h2>À lire aussi</h2><ul class="liens-guides">'+''.join(f'<li><a href="{x["slug"]}.html">{x["titre"]}</a></li>' for x in autres)+'</ul></section>\n'
-    s+=f'  <section class="question bloc"><h2>Une question sur votre cas ?</h2><p>Dites-moi ce que vous vendez et ce que vous avez déjà : je vous réponds sur WhatsApp.</p><a class="btn btn-plein" href="https://wa.me/{WA}" data-wa="Bonjour, j\'ai lu le guide « {g["court"]} » sur Laana et j\'ai une question.">Poser ma question</a></section>\n'
+    s+=f'  <section class="question bloc"><h2>Vous hésitez encore entre deux modèles ?</h2><p>Envoyez-moi les deux liens, ou dites-moi ce que vous vendez et ce que vous avez déjà : je vous dis lequel prendre.</p><a class="btn btn-plein" href="https://wa.me/{WA}" data-wa="{wa_g}" data-suivi="whatsapp-fin-guide">Poser ma question à Pierre</a>{engagements("engagements engagements-clair")}</section>\n'
     s+='</div>\n</article>\n'+foot(1)
     write(path,s)
 
 # ---------- Accueil
 ld={"@context":"https://schema.org","@graph":[ORG,WEBSITE,{"@type":"ItemList","name":"Guides d'achat Laana","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f'guides/{g["slug"]}.html',"name":g["titre"]} for i,g in enumerate(GUIDES)]},
- {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Laana vend-il les produits ?","acceptedAnswer":{"@type":"Answer","text":"Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous."}},{"@type":"Question","name":"Les boutiques livrent-elles au Togo ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du vendeur. Vérifiez sur la fiche du produit que la livraison vers le Togo est proposée, son délai et les frais à l'arrivée."}}]}]}
+ {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le conseil sur WhatsApp est-il payant ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le conseil est gratuit et sans obligation d'achat. C'est moi qui réponds, et votre numéro ne sert qu'à vous répondre."}},{"@type":"Question","name":"Laana vend-il les produits ?","acceptedAnswer":{"@type":"Answer","text":"Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous."}},{"@type":"Question","name":"Les boutiques livrent-elles au Togo ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend du vendeur. Vérifiez sur la fiche du produit que la livraison vers le Togo est proposée, son délai et les frais à l'arrivée."}}]}]}
 s=head("Laana : guides d'achat du matériel pour boutiques et commerces au Togo","Lecteur de codes-barres, imprimante de tickets, onduleur, kit solaire : des guides clairs pour équiper une boutique à Lomé et au Togo, sans se tromper.", '', ld,0)+nav(0,'accueil')
 s+=f'''<section class="hero">
   <img class="hero-fond" src="https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1600" srcset="https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=800 800w, https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1280 1280w, https://images.unsplash.com/photo-1647427017067-8f33ccbae493?auto=format&amp;fit=crop&amp;fm=webp&amp;q=65&amp;w=1920 1920w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Mains d'une vendeuse qui encaisse une vente sur un terminal de caisse">
   <div class="hero-voile" aria-hidden="true"></div>
   <div class="wrap hero-contenu">
     <p class="sur-titre">Guides d'achat pour commerçants</p>
-    <h1>Équiper sa boutique sans se tromper d'achat</h1>
+    <h1>Le bon matériel pour votre boutique, sans jeter votre argent</h1>
     <p class="rt-ligne">Bien choisir son <span class="rt" data-mots="lecteur de codes-barres|imprimante de tickets|onduleur|kit solaire" data-intervalle="2600">lecteur de codes-barres</span><span class="sr-only">lecteur de codes-barres, imprimante de tickets, onduleur ou kit solaire</span></p>
-    <p class="chapo">Lecteur de codes-barres, imprimante de tickets, onduleur, solaire : je vous dis quoi regarder avant de payer, avec des mots simples.</p>
-    <div class="hero-btns"><a class="btn btn-ambre" href="#guides">Voir les guides</a><a class="btn btn-ligne-clair" href="methode.html">Comment je choisis</a></div>
+    <p class="chapo">Lecteur, imprimante, onduleur, solaire : ce qu'il faut vérifier avant de payer, expliqué par un ingénieur de Lomé qui installe ce matériel chez des commerçants.</p>
+    <div class="hero-btns"><a class="btn btn-ambre" href="https://wa.me/{WA}" data-wa="{wa_attr(WA_ACCUEIL)}" data-suivi="whatsapp-accueil">Recevoir mon conseil sur WhatsApp</a><a class="btn btn-ligne-clair" href="#guides">Voir les guides</a></div>
+    <p class="hero-micro">Dites-moi votre boutique, je vous dis quoi acheter. Gratuit, sans obligation d'achat.</p>
   </div>
   <p class="hero-credit">Photo : <a href="https://unsplash.com/@simonkadula?utm_source=laana&amp;utm_medium=referral" target="_blank" rel="noopener">Simon Kadula</a> sur <a href="https://unsplash.com/photos/a-person-is-using-a-pos-machine-in-a-store--gkndM1GvSA?utm_source=laana&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
 </section>
@@ -201,7 +216,20 @@ for g in GUIDES:
     s+=f'<a class="carte" href="guides/{g["slug"]}.html"><div class="carte-picto">{PICTOS[g["img"]]}</div><h3>{g["court"]}</h3><p>{g["meta"]}</p><span class="lire">Lire le guide →</span></a>\n'
 s+=f'''  </div>
 </section>
-<section class="wrap section" id="vendre-en-ligne" aria-labelledby="vel-t" style="padding-top:0">
+<section class="bande">
+  <div class="wrap bande-grille">
+    <div class="bloc"><h2>Je ne vends pas ce matériel. Je le branche.</h2><p>Je suis Pierre Kossi DEGBOEVI, ingénieur informatique à Lomé. Je crée WOE CS et Lotus QS, des logiciels de caisse et de stock pour dépôts et quincailleries. Quand je les installe, je branche aussi le lecteur, l'imprimante et l'onduleur du client. Les guides de Laana, ce sont les conseils que je donne sur place, écrits pour tous. <a href="a-propos.html">En savoir plus</a></p></div>
+    <div class="bloc"><h2>Mes engagements</h2>{engagements()}<p>Le pire achat n'est pas le plus cher : c'est celui qui ne marche pas avec ce que vous avez déjà. Ici, des critères à vérifier, des calculs faits avec un exemple, et pas de classement acheté ni de faux avis.</p><p>Vous avez équipé votre boutique grâce à un guide ? <a href="https://wa.me/{WA}" data-wa="{wa_attr('Bonjour Pierre, j\'ai équipé ma boutique grâce à un guide Laana.\nMon commerce et mon quartier : \nCe que j\'ai acheté : \nMon avis : ')}" data-suivi="whatsapp-temoignage">Racontez-le-moi sur WhatsApp</a> : votre retour aidera d'autres commerçants.</p></div>
+  </div>
+</section>
+<section class="wrap section faq" aria-labelledby="faq-t">
+  <h2 id="faq-t">Questions fréquentes</h2>
+  <details><summary>Le conseil sur WhatsApp est-il payant ?</summary><p>Non. Le conseil est gratuit et sans obligation d'achat. C'est moi qui réponds, et votre numéro ne sert qu'à vous répondre.</p></details>
+  <details><summary>Laana vend-il les produits ?</summary><p>Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous.</p></details>
+  <details><summary>Les boutiques livrent-elles au Togo ?</summary><p>Cela dépend du vendeur. Vérifiez sur la fiche du produit que la livraison vers le Togo est proposée, son délai et les frais à l'arrivée.</p></details>
+  <details><summary>Je ne trouve pas mon matériel dans les guides</summary><p>Écrivez-moi sur WhatsApp avec ce que vous vendez et ce que vous cherchez. Les questions qui reviennent deviennent de nouveaux guides.</p></details>
+</section>
+<section class="wrap section" id="vendre-en-ligne" aria-labelledby="vel-t">
   <h2 id="vel-t">Vendre aussi en ligne</h2>
   <div class="grille-offres">
   <div class="carte offre">
@@ -217,18 +245,6 @@ s+=f'''  </div>
     <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formule payante, sans frais pour vous.</p>
   </div>
   </div>
-</section>
-<section class="bande">
-  <div class="wrap bande-grille">
-    <div class="bloc"><h2>Ce que vous trouverez ici</h2><p>Des critères à vérifier, des calculs faits avec un exemple, et des liens vers des recherches déjà filtrées. Pas de classement acheté, pas de faux avis.</p></div>
-    <div class="bloc"><h2>Qui écrit</h2><p>Je suis Pierre Kossi DEGBOEVI, ingénieur informatique à Lomé. Je crée des logiciels de caisse et de stock pour des dépôts et des quincailleries : ce matériel, je le branche avec mes clients. <a href="a-propos.html">En savoir plus</a></p></div>
-  </div>
-</section>
-<section class="wrap section faq" aria-labelledby="faq-t">
-  <h2 id="faq-t">Questions fréquentes</h2>
-  <details><summary>Laana vend-il les produits ?</summary><p>Non. Laana explique comment choisir et renvoie vers des boutiques en ligne. Si vous achetez par ces liens, Laana peut toucher une commission, sans frais pour vous.</p></details>
-  <details><summary>Les boutiques livrent-elles au Togo ?</summary><p>Cela dépend du vendeur. Vérifiez sur la fiche du produit que la livraison vers le Togo est proposée, son délai et les frais à l'arrivée.</p></details>
-  <details><summary>Je ne trouve pas mon matériel dans les guides</summary><p>Écrivez-moi sur WhatsApp avec ce que vous vendez et ce que vous cherchez. Les questions qui reviennent deviennent de nouveaux guides.</p></details>
 </section>
 '''+foot(0)
 write('index.html',s)
@@ -257,7 +273,8 @@ s+='''<section class="wrap page-simple">
 <!-- Emplacement prévu pour une vraie photo de Pierre (à fournir) -->
 </div>
 <div class="bloc"><h2>Mes logiciels pour commerces</h2><p>Si vous cherchez aussi un logiciel de caisse et de stock, mes produits sont présentés sur <a href="https://produits.pierredegboevi.com/produits.html" target="_blank" rel="noopener">produits.pierredegboevi.com</a>.</p></div>
-<div class="bloc"><h2>Me contacter</h2><p>Sur WhatsApp au <a href="https://wa.me/22891512041" data-wa="Bonjour Pierre, je vous écris depuis Laana.">+228 91 51 20 41</a>.</p></div>
+<div class="bloc"><h2>Mes engagements</h2>'''+engagements()+'''</div>
+<div class="bloc"><h2>Me contacter</h2><p>Sur WhatsApp au <a href="https://wa.me/22891512041" data-wa="Bonjour Pierre, je vous écris depuis Laana." data-suivi="whatsapp-apropos">+228 91 51 20 41</a>.</p></div>
 </section>
 '''+foot(0)
 write('a-propos.html',s)
@@ -268,7 +285,7 @@ s=head("Mentions légales et confidentialité · Laana","Éditeur, hébergement,
 s+='''<section class="wrap page-simple">
 <h1>Mentions légales</h1>
 <div class="bloc" id="mentions"><h2>Éditeur</h2><p>Laana est édité par Pierre Kossi DEGBOEVI (DEKOPI GOLD), Lomé, Togo. Contact : WhatsApp +228 91 51 20 41.</p><p>NIF : 1001836730 (particulier).</p><h2>Hébergement</h2><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p></div>
-<div class="bloc" id="confidentialite"><h2>Confidentialité</h2><p>Laana ne demande aucun compte, n'a pas de formulaire et ne dépose pas de cookie publicitaire. Aucune mesure d'audience n'est installée pour l'instant.</p><p>Quand vous cliquez sur un lien vers une boutique, celle-ci peut déposer ses propres cookies, en particulier pour reconnaître le lien affilié. Ses règles de confidentialité s'appliquent alors.</p><p>Si vous écrivez sur WhatsApp, votre numéro et votre message ne servent qu'à vous répondre.</p></div>
+<div class="bloc" id="confidentialite"><h2>Confidentialité</h2><p>Laana ne demande aucun compte, n'a pas de formulaire et ne dépose pas de cookie publicitaire. Aucune mesure d'audience n'est installée pour l'instant. Si elle l'est un jour, ce sera GoatCounter, qui compte les visites et les clics sur les boutons sans cookie ni donnée personnelle.</p><p>Quand vous cliquez sur un lien vers une boutique, celle-ci peut déposer ses propres cookies, en particulier pour reconnaître le lien affilié. Ses règles de confidentialité s'appliquent alors.</p><p>Si vous écrivez sur WhatsApp, votre numéro et votre message ne servent qu'à vous répondre.</p></div>
 <div class="bloc" id="affiliation"><h2>Liens affiliés</h2><p>Les boutons « Voir les offres » et « Comparer » sont des liens affiliés, comme les boutons « Créer mon compte gratuit » (systeme.io) et « Surveiller mon site » (UptimeRobot). Si vous achetez après avoir cliqué, la boutique peut verser une commission à Laana. Le prix ne change pas pour vous. Ces liens portent l'attribut « sponsored ».</p><p>Programmes utilisés : systeme.io, UptimeRobot ; <span class="a-confirmer">à confirmer</span> (AliExpress Portals, Partenaires Amazon).</p></div>
 </section>
 '''+foot(0)
@@ -277,7 +294,7 @@ write('mentions-legales.html',s)
 # ---------- 404
 s=head("Page introuvable · Laana","Cette page n'existe pas ou a changé d'adresse.",'404.html',{"@context":"https://schema.org","@graph":[ORG]},0,p='/',robots='<meta name="robots" content="noindex">\n').replace('<link rel="canonical" href="'+BASE+'404.html">\n','')
 s+=nav(0,'',p='/')
-s+='<section class="wrap page-simple page-404"><p class="code-404" aria-hidden="true">404</p><h1>Cette page n\'existe pas</h1><p>Le lien est peut-être ancien ou mal recopié. Les guides, eux, sont toujours là :</p><ul class="liens-guides">'
+s+='<section class="wrap page-simple page-404"><p class="code-404" aria-hidden="true">404</p><h1>Cette page n\'existe plus, mais votre question, oui</h1><p>Le lien est peut-être ancien ou mal recopié. Les guides, eux, sont toujours là :</p><ul class="liens-guides">'
 s+=''.join(f'<li><a href="/guides/{g["slug"]}.html">{g["titre"]}</a></li>' for g in GUIDES)
 s+='</ul><p class="btns-404"><a class="btn btn-plein" href="/">Retour à l\'accueil</a><a class="btn btn-ligne" href="https://wa.me/'+WA+'" data-wa="Bonjour, je cherche une page sur Laana qui n\'existe plus.">Demander sur WhatsApp</a></p></section>\n'
 s+=foot(0,p='/')

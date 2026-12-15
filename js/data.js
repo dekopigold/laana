@@ -4,6 +4,9 @@
 var SITE = {
   nom: 'Laana',
   whatsapp: '22891512041',
+  // Statistiques GoatCounter (gratuit) : coller ici le code du compte, par exemple 'laana'
+  // (adresse laana.goatcounter.com). Vide = aucune mesure d'audience.
+  goatcounter: '',
   avertissement: "Les liens vers les boutiques sont des liens affiliés : Laana peut toucher une commission, sans frais pour vous. Les prix et la livraison vers le Togo se vérifient sur la boutique."
 };
 
