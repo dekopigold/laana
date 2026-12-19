@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from contenu import GUIDES, PRODUITS, CONVERSION
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE='https://affiliation.pierredegboevi.com/'
-V='11'
+V='12'
 MAJ='14 décembre 2026'; MAJ_ISO='2026-12-14'
 WA='22891512041'
 E=html.escape
@@ -254,6 +254,12 @@ s+=f'''  </div>
     <p>Votre boutique en ligne ou votre page de vente ne répond plus et personne ne vous prévient ? UptimeRobot visite votre site à intervalle régulier et vous envoie une alerte (e-mail ou application) dès qu'il est hors ligne. Une formule gratuite existe pour commencer.</p>
     <a class="btn btn-plein" href="https://uptimerobot.com/?red=dekopi" target="_blank" rel="sponsored nofollow noopener">Surveiller mon site</a>
     <p class="offre-mention">Lien affilié : Laana peut toucher une commission si vous prenez une formule payante, sans frais pour vous.</p>
+  </div>
+  <div class="carte offre">
+    <h3>Kit Cerveau IA : un assistant qui connaît votre boutique</h3>
+    <p>Vous utilisez Claude pour écrire vos messages ou vos fiches produits ? Ce kit gratuit de Codelynx lui donne un dossier sur votre activité (offre, clients, façon de parler) qu'il lit avant chaque tâche, et le relie à vos outils comme Gmail, Notion ou Stripe. Une vidéo explique l'installation, même sans savoir coder.</p>
+    <a class="btn btn-plein" href="https://codelynx.dev/bras-droit/cerveau/skills" target="_blank" rel="nofollow noopener">Recevoir le kit gratuit</a>
+    <p class="offre-mention">Lien conseillé, sans commission pour Laana.</p>
   </div>
   </div>
 </section>
